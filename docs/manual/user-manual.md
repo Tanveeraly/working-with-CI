@@ -2,7 +2,7 @@
 
 **Manual version:** 0.3.0 (applies to Sample Lab App 0.3.0)
 
-> Versioned with the app and shipped in every release bundle. Bump the version above together with
+> Versioned wijjjjklhjklhjkuoguioguiguith the app and shipped in every release bundle. Bump the version above together with
 > `app/package.json` so the bundle's manual version matches the release.
 
 ## Glucose conversion
