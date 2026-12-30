@@ -1,6 +1,6 @@
 # Sample Lab App: User Manual
 
-**Manual version:** 5.10.2 (applies to Sample Lab App 5.10.2)
+**Manual version:** 5.10.3 (applies to Sample Lab App 5.10.3)
 
 > Versioned with the app and shipped in every release bundle. Bump the version above together with
 > `app/package.json` so the bundle's manual version matches the release.
