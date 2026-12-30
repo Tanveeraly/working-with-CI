@@ -38,7 +38,11 @@ export function flagResult(value: number, range: ReferenceRange): Flag {
   return 'NORMAL';
 }
 
-/** Formats a result line for a report, e.g. "Glucose: 5.4 mmol/L (NORMAL)". */
-export function formatResult(test: string, value: number, unit: string, flag: Flag): string {
-  return `${test}: ${value} ${unit} (${flag})`;
+
+/** Formats a result line, e.g. "Glucose: 5.4 mmol/L (NORMAL) [ref 3.9-5.5]". */
+export function formatResult(
+  test: string, value: number, unit: string, flag: Flag, range?: ReferenceRange,
+): string {
+  const ref = range ? ` [ref ${range.low}-${range.high}]` : '';
+  return `${test}: ${value} ${unit} (${flag})${ref}`;
 }

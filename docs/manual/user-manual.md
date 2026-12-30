@@ -22,4 +22,5 @@ Critical limits are inclusive.
 
 ## Report lines
 
-`formatResult(test, value, unit, flag)` returns e.g. `Glucose: 5.4 mmol/L (NORMAL)`.
+`formatResult(test, value, unit, flag, range?)` returns e.g. `Glucose: 5.4 mmol/L (NORMAL)`.
+If a reference range is passed, it is appended: `Glucose: 5.4 mmol/L (NORMAL) [ref 3.9-5.5]`.
