@@ -16,6 +16,17 @@ const readJson = (p, fallback) => (existsSync(p) ? JSON.parse(readFileSync(p, 'u
 
 const pkg = readJson(join(root, 'app/package.json'), {});
 const version = pkg.version ?? '0.0.0';
+
+// CaseVu rejects a bundle whose tag is not exactly `v` + manifest.version. Fail the tag build here,
+// before the GitHub Release is created and the webhook fires, instead of publishing a bundle that will be refused.
+const tagMatch = /^refs\/tags\/(v.+)$/.exec(process.env.GIT_REF ?? '');
+if (tagMatch && tagMatch[1] !== `v${version}`) {
+  console.error(
+    `::error::Tag ${tagMatch[1]} does not match app/package.json version ${version} (expected tag v${version}). ` +
+      `Bump app/package.json and the manual header to ${tagMatch[1].slice(1)}, merge, then tag a NEW version; never move or reuse a tag.`,
+  );
+  process.exit(1);
+}
 const buildId = process.env.BUILD_ID ?? `local-${Date.now()}`;
 const commitSha = process.env.COMMIT_SHA ?? execFileSync('git', ['rev-parse', 'HEAD']).toString().trim();
 

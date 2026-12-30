@@ -6,7 +6,10 @@ Changes go through the same flow CaseVu expects from a real product, so the gene
 2. Branch: `feature/<issue>-<slug>`, `fix/<issue>-<slug>` or `config/<issue>-<slug>`.
 3. Open a PR with `Closes #<issue>` and tick a risk class. The `pr-checks` workflow enforces both.
 4. Get an approval from a second account, then merge.
-5. Release: bump `app/package.json` version and the manual header, tag `vX.Y.Z`, then push the tag.
+5. Release: bump `app/package.json` version and the manual header to `X.Y.Z`, merge, freeze the CaseVu release plan
+   for `X.Y.Z`, then tag `vX.Y.Z` and push the tag. The release job fails if the tag is not `v` + the `package.json`
+   version, because CaseVu rejects bundles whose manifest version does not match the tag. Never move or reuse a tag:
+   if a release is wrong, fix it and tag the next patch version.
 
 ## One-time GitHub settings (optional, makes data stricter)
 
