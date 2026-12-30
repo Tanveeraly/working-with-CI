@@ -21,6 +21,14 @@ export function hba1cPercentToMmolMol(percent: number): number {
   return Math.round((percent - 2.15) * 10.929);
 }
 
+/** Creatinine: mg/dL -> umol/L (factor 88.42). Rounded to the nearest whole number. */
+export function creatinineMgDlToUmolL(mgdl: number): number {
+  if (!Number.isFinite(mgdl) || mgdl < 0) {
+    throw new RangeError(`Creatinine must be a non-negative number (received: ${mgdl})`);
+  }
+  return Math.round(mgdl * 88.42);
+}
+
 export interface ReferenceRange {
   low: number;
   high: number;

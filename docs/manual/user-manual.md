@@ -15,6 +15,12 @@
 `(% - 2.15) x 10.929`, rounded to a whole number (e.g. 6.5 % -> 48 mmol/mol).
 Values outside 3-20 % are rejected.
 
+## Creatinine conversion
+
+`creatinineMgDlToUmolL(mgdl)` converts serum creatinine from mg/dL to umol/L using a factor of
+88.42, rounded to a whole number (e.g. 1.0 mg/dL -> 88 umol/L). Negative or non-numeric input is
+rejected; the error message includes the received value.
+
 ## Result flagging
 
 `flagResult(value, range)` returns `CRITICAL_LOW`, `LOW`, `NORMAL`, `HIGH` or `CRITICAL_HIGH`.
